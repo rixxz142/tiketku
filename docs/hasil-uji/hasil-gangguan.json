@@ -1,0 +1,29 @@
+{
+  "target": "http://127.0.0.1:3000",
+  "lulus": true,
+  "langkah": [
+    {
+      "t": "2026-12-08T10:16:04.345Z",
+      "step": "1. sebelum gangguan",
+      "health": 200,
+      "db": "up"
+    },
+    {
+      "t": "2026-12-08T10:16:04.669Z",
+      "step": "2. database dimatikan",
+      "health": 503,
+      "db": "down",
+      "error": "ECONNREFUSED",
+      "tickets": 503,
+      "pesan": "Database sedang tidak tersedia, coba lagi sebentar."
+    },
+    {
+      "t": "2026-12-08T10:16:05.261Z",
+      "step": "3. database dinyalakan lagi",
+      "health": 200,
+      "db": "up",
+      "tickets": 200,
+      "pulih_dalam_ms": 48
+    }
+  ]
+}

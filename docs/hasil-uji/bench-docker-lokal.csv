@@ -1,0 +1,5 @@
+label,endpoint,n,p50_ms,p95_ms,mean_ms,min_ms,max_ms,errors
+docker-lokal,POST /api/tickets,100,5.59,6.94,5.72,4.4,8.99,0
+docker-lokal,GET /api/tickets,100,4.37,6.89,4.62,3.4,11.04,0
+docker-lokal,GET /api/tickets?q=,100,4.5,8.09,4.57,2.79,10.1,0
+docker-lokal,GET /health,100,1.16,2.03,1.32,0.89,4.06,0

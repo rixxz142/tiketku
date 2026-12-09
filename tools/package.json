@@ -1,0 +1,21 @@
+{
+  "name": "tiketku-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Alat uji TiketKu: skenario uji, uji gangguan DB, benchmark p50/p95, Postgres lokal tanpa Docker",
+  "type": "commonjs",
+  "scripts": {
+    "db:init": "node dev-db.js init",
+    "db:start": "node dev-db.js start",
+    "db:stop": "node dev-db.js stop",
+    "uji": "node uji-skenario.js",
+    "uji:gangguan": "node uji-gangguan.js",
+    "bench": "node bench.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "optionalDependencies": {
+    "embedded-postgres": "^17.2.0-beta.15"
+  }
+}

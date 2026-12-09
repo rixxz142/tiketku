@@ -1,0 +1,9 @@
+{
+  "skenario": "Restart backend + database lalu login ulang",
+  "ticket_id": 23,
+  "login": 200,
+  "get": 200,
+  "title": "Uji restart: router ganti baru",
+  "created_at_sama": true,
+  "lulus": true
+}

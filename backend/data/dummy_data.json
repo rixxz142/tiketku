@@ -1,0 +1,35 @@
+{
+  "_catatan": "Data dummy untuk demo dan pengujian. Password hanya untuk akun demo, jangan dipakai di akun asli.",
+  "users": [
+    {
+      "name": "Rina Pratiwi",
+      "email": "rina@tiketku.test",
+      "password": "DemoTiketKu#1",
+      "tickets": [
+        { "title": "Internet mati total sejak pagi", "provider": "IndiHome", "ref_number": "IN-88213940", "category": "internet", "priority": "tinggi", "status": "diproses", "description": "Lampu LOS merah. Teknisi dijadwalkan datang, sudah ditelepon 2 kali.", "follow_up_date": "2026-12-10", "days_ago": 2 },
+        { "title": "Token listrik tidak masuk setelah dibayar", "provider": "PLN Mobile", "ref_number": "PLN-2612-55102", "category": "listrik", "priority": "tinggi", "status": "menunggu", "description": "Pembayaran lewat e-wallet berhasil, token 20 digit belum dikirim.", "follow_up_date": "2026-12-09", "days_ago": 1 },
+        { "title": "Air keruh dan bau kaporit", "provider": "PDAM Kota", "ref_number": "PDAM-04471", "category": "air", "priority": "sedang", "status": "baru", "description": "Terjadi di semua keran sejak hujan deras dua hari lalu.", "follow_up_date": null, "days_ago": 0 },
+        { "title": "Servis laptop: engsel patah", "provider": "Servis Laptop Mandiri", "ref_number": "SLM-1129", "category": "elektronik", "priority": "sedang", "status": "diproses", "description": "Estimasi 5 hari kerja, biaya Rp350.000 sudah DP 50%.", "follow_up_date": "2026-12-12", "days_ago": 4 },
+        { "title": "AC kamar kos tidak dingin", "provider": "Pemilik Kos Melati", "ref_number": "", "category": "hunian", "priority": "sedang", "status": "menunggu", "description": "Sudah dilaporkan lewat WhatsApp, pemilik janji panggil tukang AC.", "follow_up_date": "2026-12-11", "days_ago": 3 },
+        { "title": "Klaim garansi HP: layar bergaris", "provider": "Service Center Resmi", "ref_number": "SC-77-209318", "category": "elektronik", "priority": "tinggi", "status": "diproses", "description": "Unit ditinggal, nota garansi difoto. Estimasi 14 hari.", "follow_up_date": "2026-12-18", "days_ago": 6 },
+        { "title": "Ganti oli dan cek rem motor", "provider": "Bengkel Jaya Motor", "ref_number": "BJM-0312", "category": "kendaraan", "priority": "rendah", "status": "selesai", "description": "Selesai, kampas rem depan diganti.", "follow_up_date": null, "days_ago": 12 },
+        { "title": "Tagihan internet ganda bulan November", "provider": "IndiHome", "ref_number": "IN-88102277", "category": "internet", "priority": "sedang", "status": "selesai", "description": "Refund sudah masuk ke tagihan Desember.", "follow_up_date": null, "days_ago": 20 },
+        { "title": "Lampu jalan depan rumah padam", "provider": "Kelurahan", "ref_number": "LPR-2026-118", "category": "listrik", "priority": "rendah", "status": "baru", "description": "Dilaporkan lewat aplikasi kanal aduan warga.", "follow_up_date": "2026-12-15", "days_ago": 1 },
+        { "title": "Paket rusak, minta pengembalian dana", "provider": "Toko Daring Elektronik", "ref_number": "RET-55091", "category": "lainnya", "priority": "sedang", "status": "menunggu", "description": "Kardus penyok, mouse tidak menyala. Menunggu verifikasi foto.", "follow_up_date": "2026-12-13", "days_ago": 5 }
+      ]
+    },
+    {
+      "name": "Dimas Saputra",
+      "email": "dimas@tiketku.test",
+      "password": "DemoTiketKu#2",
+      "tickets": [
+        { "title": "Wi-Fi kos putus-putus tiap malam", "provider": "Pemilik Kos Anggrek", "ref_number": "", "category": "internet", "priority": "sedang", "status": "baru", "description": "Putus sekitar jam 20.00-23.00. Penghuni lain mengalami hal yang sama.", "follow_up_date": "2026-12-10", "days_ago": 1 },
+        { "title": "Kebocoran pipa di kamar mandi", "provider": "Pemilik Kos Anggrek", "ref_number": "", "category": "hunian", "priority": "tinggi", "status": "diproses", "description": "Tukang sudah cek, menunggu pipa pengganti.", "follow_up_date": "2026-12-09", "days_ago": 3 },
+        { "title": "Servis rutin mobil 40.000 km", "provider": "Bengkel Resmi Sentosa", "ref_number": "WO-40021", "category": "kendaraan", "priority": "rendah", "status": "selesai", "description": "Ganti filter udara dan oli mesin.", "follow_up_date": null, "days_ago": 15 },
+        { "title": "Kartu SIM tidak dapat sinyal 4G", "provider": "Operator Seluler", "ref_number": "OPS-99120", "category": "internet", "priority": "sedang", "status": "menunggu", "description": "Disarankan ganti kartu di gerai. Belum sempat datang.", "follow_up_date": "2026-12-14", "days_ago": 2 },
+        { "title": "Meteran listrik bunyi terus", "provider": "PLN Mobile", "ref_number": "PLN-2612-60011", "category": "listrik", "priority": "sedang", "status": "baru", "description": "Bunyi peringatan padahal kWh masih 40.", "follow_up_date": null, "days_ago": 0 },
+        { "title": "Kulkas tidak dingin, masih garansi", "provider": "Service Center Resmi", "ref_number": "SC-21-004512", "category": "elektronik", "priority": "tinggi", "status": "diproses", "description": "Teknisi datang 2x, kompresor akan diganti.", "follow_up_date": "2026-12-16", "days_ago": 7 }
+      ]
+    }
+  ]
+}

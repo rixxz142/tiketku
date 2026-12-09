@@ -1,0 +1,113 @@
+:root {
+  --ink: #1c2321;
+  --muted: #5d6b66;
+  --line: #dfe5e2;
+  --bg: #f5f7f6;
+  --card: #ffffff;
+  --brand: #1f6f5c;
+  --brand-dark: #15503f;
+  --baru: #b54708;
+  --diproses: #175cd3;
+  --menunggu: #7a5af8;
+  --selesai: #067647;
+  --danger: #c01048;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; background: #eef2f0; padding: 1px 6px; border-radius: 4px; }
+
+.shell { max-width: 1040px; margin: 0 auto; padding: 0 20px 60px; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--line); margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.2rem; }
+.brand small { font-weight: 400; color: var(--muted); font-size: 0.8rem; }
+nav { display: flex; align-items: center; gap: 18px; font-size: 0.95rem; }
+nav a { color: var(--muted); }
+nav a.active { color: var(--brand); font-weight: 600; }
+.who { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid var(--line); }
+
+button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid transparent; padding: 9px 16px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+.primary { background: var(--brand); color: #fff; font-weight: 600; }
+.primary:hover { background: var(--brand-dark); }
+.ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+.ghost:hover { border-color: var(--brand); color: var(--brand); }
+.small { padding: 4px 10px; font-size: 0.82rem; }
+.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.muted { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
+.alert { background: #fef3f2; color: var(--danger); border: 1px solid #fecdca; padding: 10px 12px; border-radius: 8px; }
+.empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 600; }
+label em { color: var(--danger); font-style: normal; font-weight: 400; font-size: 0.8rem; }
+input, select, textarea { font: inherit; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 400; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #b7dccf; border-color: var(--brand); }
+
+/* Auth */
+.auth { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; padding-top: 30px; }
+.auth h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 14px; }
+.auth-intro p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; }
+.auth-card { display: flex; flex-direction: column; gap: 14px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-radius: 8px; padding: 4px; }
+.tabs button { background: transparent; }
+.tabs button.on { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+.hint { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+/* Tickets */
+.page-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; gap: 12px; }
+.page-head h2 { margin: 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-align: left; display: flex; flex-direction: column; gap: 2px; border-left-width: 4px; }
+.stat b { font-size: 1.5rem; }
+.stat span { color: var(--muted); font-size: 0.85rem; }
+.stat.on { outline: 2px solid var(--brand); }
+.s-baru { border-left-color: var(--baru); }
+.s-diproses { border-left-color: var(--diproses); }
+.s-menunggu { border-left-color: var(--menunggu); }
+.s-selesai { border-left-color: var(--selesai); }
+
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.form-grid .wide { grid-column: 1 / -1; }
+.actions { display: flex; justify-content: flex-end; }
+
+.toolbar { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.toolbar input { flex: 1; }
+
+.tickets { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.ticket { border-left: 4px solid var(--line); }
+.ticket.p-tinggi { border-left-color: var(--danger); }
+.ticket.p-sedang { border-left-color: #f79009; }
+.ticket.p-rendah { border-left-color: #98a2b3; }
+.ticket h3 { margin: 10px 0 2px; font-size: 1.08rem; }
+.ticket-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 0.85rem; }
+.right { margin-left: auto; }
+.badge { padding: 2px 10px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 0.78rem; }
+.badge.s-baru { background: var(--baru); }
+.badge.s-diproses { background: var(--diproses); }
+.badge.s-menunggu { background: var(--menunggu); }
+.badge.s-selesai { background: var(--selesai); }
+.cat { text-transform: capitalize; color: var(--muted); }
+.provider { margin: 0; color: var(--brand); font-weight: 600; font-size: 0.92rem; }
+.desc { margin: 8px 0 0; color: #3a4542; line-height: 1.5; }
+.follow { margin: 8px 0 0; font-size: 0.85rem; color: var(--muted); }
+.follow.overdue { color: var(--danger); font-weight: 600; }
+.ticket-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+
+/* Status page */
+.metrics { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.metrics th, .metrics td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.metrics th { color: var(--muted); font-weight: 600; }
+
+@media (max-width: 760px) {
+  .auth { grid-template-columns: 1fr; gap: 20px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+}

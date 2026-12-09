@@ -1,0 +1,55 @@
+# TiketKu: tiga service (frontend, backend, database) dalam satu file.
+# Jalankan dari folder ini:  docker compose up --build
+name: tiketku
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tiketku}
+      POSTGRES_USER: ${POSTGRES_USER:-tiketku}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di file .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    networks: [backend-net]
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-tiketku}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-tiketku}
+      JWT_SECRET: ${JWT_SECRET:?isi JWT_SECRET di file .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
+      SEED_ON_START: ${SEED_ON_START:-true}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PORT: 3000
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-3000}:3000"
+    restart: unless-stopped
+    networks: [backend-net, frontend-net]
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+    networks: [frontend-net]
+
+volumes:
+  pgdata:
+
+# Database hanya berada di backend-net, jadi container frontend tidak bisa menjangkaunya langsung.
+networks:
+  backend-net:
+  frontend-net:

@@ -1,0 +1,5 @@
+label,endpoint,n,p50_ms,p95_ms,mean_ms,min_ms,max_ms,errors
+lokal,POST /api/tickets,100,3.28,5.88,3.53,1.57,8.2,0
+lokal,GET /api/tickets,100,4.93,8.12,5.18,2.64,11.64,0
+lokal,GET /api/tickets?q=,100,2.9,13.18,4.44,1.28,24.72,0
+lokal,GET /health,100,0.62,1.22,0.69,0.28,1.96,0
