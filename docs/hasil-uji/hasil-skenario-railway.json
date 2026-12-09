@@ -1,0 +1,238 @@
+{
+  "target": "https://web-production-fd78a17c.up.railway.app",
+  "waktu": "2026-12-09T07:55:00.115Z",
+  "lulus": 15,
+  "total": 16,
+  "results": [
+    {
+      "id": "P1",
+      "group": "Persistensi",
+      "scenario": "Buat tiket, keluar, lalu masuk lagi",
+      "expected": "Tiket yang sama muncul kembali (HTTP 200, judul sama)",
+      "actual": "POST 201, logout 204, login ulang 200, GET tiket 200, judul \"Internet mati sejak pagi\"",
+      "pass": true,
+      "evidence": {
+        "ticket_id": 17
+      }
+    },
+    {
+      "id": "C1",
+      "group": "Pencarian",
+      "scenario": "Cari \"indihome\" (huruf kecil) di akun A",
+      "expected": "1 tiket: \"Internet mati sejak pagi\"",
+      "actual": "HTTP 200, 1 tiket: \"Internet mati sejak pagi\"",
+      "pass": true,
+      "evidence": {
+        "ms": 278.6
+      }
+    },
+    {
+      "id": "C2",
+      "group": "Pencarian",
+      "scenario": "Cari sebagian nomor tiket penyedia \"PLN-UJI\"",
+      "expected": "1 tiket: \"Token listrik belum masuk\"",
+      "actual": "HTTP 200, 1 tiket: \"Token listrik belum masuk\"",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "C3",
+      "group": "Pencarian",
+      "scenario": "Cari \"internet\" di akun A (cocok di judul dan catatan)",
+      "expected": "2 tiket milik A (1 cocok di judul, 1 di catatan); tiket internet milik B tidak ikut",
+      "actual": "HTTP 200, 2 tiket: \"Kuota terpotong dua kali\", \"Internet mati sejak pagi\"",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "C4",
+      "group": "Pencarian",
+      "scenario": "Cari kata yang tidak ada",
+      "expected": "0 tiket, HTTP 200 (bukan error)",
+      "actual": "HTTP 200, 0 tiket",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "C5",
+      "group": "Pencarian",
+      "scenario": "Cari karakter wildcard \"%\"",
+      "expected": "0 tiket (karakter % di-escape, tidak mencocokkan semua baris)",
+      "actual": "HTTP 200, 0 tiket",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "C6",
+      "group": "Pencarian",
+      "scenario": "Gabungan kata kunci \"pln\" + filter status \"baru\"",
+      "expected": "1 tiket",
+      "actual": "HTTP 200, 1 tiket",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "D1",
+      "group": "Akses dua akun",
+      "scenario": "Akun B membuka daftar tiket",
+      "expected": "Hanya 2 tiket milik B, tiket A tidak terlihat",
+      "actual": "HTTP 200, 2 tiket, tiket A tidak terlihat",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "D2",
+      "group": "Akses dua akun",
+      "scenario": "Akun B mencari \"indihome\" (kata yang hanya ada di tiket A)",
+      "expected": "0 tiket",
+      "actual": "HTTP 200, 0 tiket",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "D3",
+      "group": "Akses dua akun",
+      "scenario": "Akun B membaca, mengubah, dan menghapus tiket A lewat ID (17)",
+      "expected": "Ketiganya 404; tiket A tetap utuh dengan status awal",
+      "actual": "GET 404, PATCH 404, DELETE 404; tiket A masih ada (HTTP 200, status \"baru\")",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "D4",
+      "group": "Akses dua akun",
+      "scenario": "Akses tanpa token dan dengan token yang dipalsukan",
+      "expected": "Keduanya 401",
+      "actual": "tanpa token 401, token palsu 401",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "V1",
+      "group": "Validasi",
+      "scenario": "Kirim tiket dengan judul kosong dan kategori tidak dikenal",
+      "expected": "HTTP 400 dengan pesan per field, tidak ada baris baru",
+      "actual": "HTTP 400, field bermasalah: title, provider, category",
+      "pass": "Kategori harus salah satu: internet, listrik, air, elektronik, kendaraan, hunian, lainnya",
+      "evidence": {}
+    },
+    {
+      "id": "V2",
+      "group": "Validasi",
+      "scenario": "Kirim body JSON rusak",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "M1",
+      "group": "Monitoring",
+      "scenario": "GET /health saat semua layanan hidup",
+      "expected": "HTTP 200, status \"ok\", db \"up\"",
+      "actual": "HTTP 200, status \"ok\", db \"up\", latensi DB 2 ms",
+      "pass": true,
+      "evidence": {}
+    },
+    {
+      "id": "M2",
+      "group": "Monitoring",
+      "scenario": "GET /api/metrics setelah rangkaian uji",
+      "expected": "Ada hitungan request, error 5xx, serta p50/p95 per endpoint",
+      "actual": "HTTP 200, total 47 request, 4xx 12, 5xx 0; GET /api/tickets p50 18.29 ms, p95 45.35 ms",
+      "pass": true,
+      "evidence": {
+        "routes": {
+          "GET /health": {
+            "count": 4,
+            "errors_5xx": 0,
+            "p50_ms": 5.86,
+            "p95_ms": 65.39,
+            "max_ms": 65.39
+          },
+          "GET (file statis)": {
+            "count": 1,
+            "errors_5xx": 0,
+            "p50_ms": 54.9,
+            "p95_ms": 54.9,
+            "max_ms": 54.9
+          },
+          "GET /api/tickets": {
+            "count": 16,
+            "errors_5xx": 0,
+            "p50_ms": 18.29,
+            "p95_ms": 45.35,
+            "max_ms": 45.35
+          },
+          "POST /api/auth/login": {
+            "count": 3,
+            "errors_5xx": 0,
+            "p50_ms": 131.78,
+            "p95_ms": 219.76,
+            "max_ms": 219.76
+          },
+          "GET /api/tickets/:id": {
+            "count": 6,
+            "errors_5xx": 0,
+            "p50_ms": 11.52,
+            "p95_ms": 26.68,
+            "max_ms": 26.68
+          },
+          "PATCH /api/tickets/:id": {
+            "count": 2,
+            "errors_5xx": 0,
+            "p50_ms": 11.59,
+            "p95_ms": 16.5,
+            "max_ms": 16.5
+          },
+          "DELETE /api/tickets/:id": {
+            "count": 2,
+            "errors_5xx": 0,
+            "p50_ms": 10.9,
+            "p95_ms": 12.78,
+            "max_ms": 12.78
+          },
+          "POST /api/auth/logout": {
+            "count": 2,
+            "errors_5xx": 0,
+            "p50_ms": 2.4,
+            "p95_ms": 3.04,
+            "max_ms": 3.04
+          },
+          "GET /api/metrics": {
+            "count": 1,
+            "errors_5xx": 0,
+            "p50_ms": 22.56,
+            "p95_ms": 22.56,
+            "max_ms": 22.56
+          },
+          "POST /api/auth/register": {
+            "count": 2,
+            "errors_5xx": 0,
+            "p50_ms": 103.63,
+            "p95_ms": 122.18,
+            "max_ms": 122.18
+          },
+          "POST /api/tickets": {
+            "count": 8,
+            "errors_5xx": 0,
+            "p50_ms": 13.36,
+            "p95_ms": 20.27,
+            "max_ms": 20.27
+          }
+        }
+      }
+    },
+    {
+      "id": "K1",
+      "group": "Keterbatasan",
+      "scenario": "Pakai lagi token lama A setelah A menekan \"Keluar\"",
+      "expected": "Idealnya 401 (sesi sudah ditutup)",
+      "actual": "HTTP 200: token lama masih diterima sampai kedaluwarsa (JWT stateless)",
+      "pass": false,
+      "evidence": {
+        "note": "Temuan keterbatasan, bukan bug fungsional"
+      }
+    }
+  ]
+}

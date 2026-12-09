@@ -1,0 +1,69 @@
+{
+  "target": "https://web-production-fd78a17c.up.railway.app",
+  "waktu": "2026-12-09T07:54:46.417Z",
+  "langkah": [
+    {
+      "k": "health",
+      "status": 200,
+      "db": "up"
+    },
+    {
+      "k": "login Rina / Dimas",
+      "rina": 200,
+      "dimas": 200
+    },
+    {
+      "k": "jumlah tiket",
+      "rina": 10,
+      "dimas": 6
+    },
+    {
+      "k": "cari \"indihome\"",
+      "rina": 2,
+      "rina_judul": [
+        "Internet mati total sejak pagi",
+        "Tagihan internet ganda bulan November"
+      ],
+      "dimas": 0
+    },
+    {
+      "k": "tiket target milik Rina",
+      "id": 1,
+      "title": "Internet mati total sejak pagi",
+      "status": "diproses"
+    },
+    {
+      "k": "Dimas GET/PATCH/DELETE tiket Rina",
+      "get": 404,
+      "get_body": {
+        "error": "Tiket tidak ditemukan"
+      },
+      "patch": 404,
+      "delete": 404
+    },
+    {
+      "k": "tiket Rina setelahnya",
+      "status_http": 200,
+      "status_tiket": "diproses",
+      "sama": true
+    },
+    {
+      "k": "Dimas GET id yang tidak ada",
+      "status": 404,
+      "body": {
+        "error": "Tiket tidak ditemukan"
+      },
+      "sama_dgn_milik_orang": true
+    },
+    {
+      "k": "K1 token Rina setelah logout",
+      "logout": 204,
+      "pakai_ulang": 200
+    },
+    {
+      "k": "GET /api/metrics tanpa token",
+      "status": 200
+    }
+  ],
+  "isolasi_lulus": true
+}
